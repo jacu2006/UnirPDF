@@ -487,38 +487,77 @@ downloadBtn.addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 });
 
+// ── Theme toggle ──────────────────────────────────────────────────────────────
+
+const themeToggleBtn   = document.getElementById('themeToggleBtn');
+const themeToggleLabel = document.getElementById('themeToggleLabel');
+
+function applyTheme(theme) {
+  const normalized = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = normalized;
+  if (themeToggleLabel) {
+    themeToggleLabel.textContent = normalized === 'light' ? 'Tema oscuro' : 'Tema claro';
+  }
+  if (themeToggleBtn) {
+    themeToggleBtn.setAttribute(
+      'aria-label',
+      normalized === 'light' ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro'
+    );
+  }
+  try {
+    localStorage.setItem('unipdf-theme', normalized);
+  } catch {
+    // Ignore storage failures in private browsing
+  }
+}
+
+applyTheme(document.documentElement.dataset.theme || 'dark');
+
+if (themeToggleBtn) {
+  themeToggleBtn.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+  });
+}
+
 // ── Tab navigation ────────────────────────────────────────────────────────────
 
-const tabMerge   = document.getElementById('tabMerge');
-const tabEdit    = document.getElementById('tabEdit');
-const tabImg     = document.getElementById('tabImg');
-const tabMd      = document.getElementById('tabMd');
-const panelMerge = document.getElementById('panelMerge');
-const panelEdit  = document.getElementById('panelEdit');
-const panelImg   = document.getElementById('panelImg');
-const panelMd    = document.getElementById('panelMd');
+const tabMerge      = document.getElementById('tabMerge');
+const tabEdit       = document.getElementById('tabEdit');
+const tabImg        = document.getElementById('tabImg');
+const tabPdfToImg   = document.getElementById('tabPdfToImg');
+const tabMd         = document.getElementById('tabMd');
+const panelMerge    = document.getElementById('panelMerge');
+const panelEdit     = document.getElementById('panelEdit');
+const panelImg      = document.getElementById('panelImg');
+const panelPdfToImg = document.getElementById('panelPdfToImg');
+const panelMd       = document.getElementById('panelMd');
 
 function activateTab(tab) {
   tabMerge.classList.toggle('tab-active', tab === 'merge');
   tabEdit.classList.toggle('tab-active', tab === 'edit');
   tabImg.classList.toggle('tab-active', tab === 'img');
+  tabPdfToImg.classList.toggle('tab-active', tab === 'pdf-to-img');
   tabMd.classList.toggle('tab-active', tab === 'md');
 
   tabMerge.setAttribute('aria-selected', String(tab === 'merge'));
   tabEdit.setAttribute('aria-selected', String(tab === 'edit'));
   tabImg.setAttribute('aria-selected', String(tab === 'img'));
+  tabPdfToImg.setAttribute('aria-selected', String(tab === 'pdf-to-img'));
   tabMd.setAttribute('aria-selected', String(tab === 'md'));
 
-  panelMerge.hidden = (tab !== 'merge');
-  panelEdit.hidden  = (tab !== 'edit');
-  panelImg.hidden   = (tab !== 'img');
-  panelMd.hidden    = (tab !== 'md');
+  panelMerge.hidden    = (tab !== 'merge');
+  panelEdit.hidden     = (tab !== 'edit');
+  panelImg.hidden      = (tab !== 'img');
+  panelPdfToImg.hidden = (tab !== 'pdf-to-img');
+  panelMd.hidden       = (tab !== 'md');
 }
 
-tabMerge.addEventListener('click', () => activateTab('merge'));
-tabEdit.addEventListener('click',  () => activateTab('edit'));
-tabImg.addEventListener('click',   () => activateTab('img'));
-tabMd.addEventListener('click',    () => activateTab('md'));
+tabMerge.addEventListener('click',    () => activateTab('merge'));
+tabEdit.addEventListener('click',     () => activateTab('edit'));
+tabImg.addEventListener('click',      () => activateTab('img'));
+tabPdfToImg.addEventListener('click', () => activateTab('pdf-to-img'));
+tabMd.addEventListener('click',       () => activateTab('md'));
 
 // ── Editar PDF feature ────────────────────────────────────────────────────────
 
@@ -1772,3 +1811,573 @@ async function convertImagesToPdf() {
     showImgError(err.message || 'Ocurrió un error al convertir las imágenes a PDF.');
   }
 }
+
+// ── PDF → Imagen feature ─────────────────────────────────────────────────────
+
+const pdfImgDropzoneSection = document.getElementById('pdfImgDropzoneSection');
+const pdfImgDropzone        = document.getElementById('pdfImgDropzone');
+const pdfImgBrowseBtn       = document.getElementById('pdfImgBrowseBtn');
+const pdfImgFileInput       = document.getElementById('pdfImgFileInput');
+
+const pdfImgSection         = document.getElementById('pdfImgSection');
+const pdfImgFilename        = document.getElementById('pdfImgFilename');
+const pdfImgPageCount       = document.getElementById('pdfImgPageCount');
+const pdfImgChangePdfBtn    = document.getElementById('pdfImgChangePdfBtn');
+
+const pdfImgSelectAllBtn    = document.getElementById('pdfImgSelectAllBtn');
+const pdfImgInvertSelectBtn = document.getElementById('pdfImgInvertSelectBtn');
+const pdfImgSelectedInfo    = document.getElementById('pdfImgSelectedInfo');
+
+const pdfImgFormatPngBtn    = document.getElementById('pdfImgFormatPngBtn');
+const pdfImgFormatJpgBtn    = document.getElementById('pdfImgFormatJpgBtn');
+const pdfImgScale1Btn       = document.getElementById('pdfImgScale1Btn');
+const pdfImgScale2Btn       = document.getElementById('pdfImgScale2Btn');
+const pdfImgScale3Btn       = document.getElementById('pdfImgScale3Btn');
+
+const pdfImgRangeInput      = document.getElementById('pdfImgRangeInput');
+const pdfImgApplyRangeBtn   = document.getElementById('pdfImgApplyRangeBtn');
+const pdfImgRangeHint       = document.getElementById('pdfImgRangeHint');
+
+const pdfImgGrid            = document.getElementById('pdfImgGrid');
+const pdfImgConvertBtn      = document.getElementById('pdfImgConvertBtn');
+const pdfImgConvertBtnLabel = document.getElementById('pdfImgConvertBtnLabel');
+
+const pdfImgProgressWrapper = document.getElementById('pdfImgProgressWrapper');
+const pdfImgProgressBar     = document.getElementById('pdfImgProgressBar');
+const pdfImgProgressText    = document.getElementById('pdfImgProgressText');
+
+const pdfImgErrorCard       = document.getElementById('pdfImgErrorCard');
+const pdfImgErrorMsg        = document.getElementById('pdfImgErrorMsg');
+const pdfImgErrorRetryBtn   = document.getElementById('pdfImgErrorRetryBtn');
+
+// State for PDF → Imagen
+let pdfImgFile   = null;
+let pdfImgDoc    = null;
+let pdfImgPages  = []; // Array<{ pageNumber, baseWidth, baseHeight, selected, thumbCanvas }>
+let pdfImgFormat = 'png'; // 'png' | 'jpg'
+let pdfImgScale  = 2;     // 1.5 | 2 | 3
+
+function showPdfImgProgress(text = 'Procesando PDF…') {
+  hide(pdfImgSection);
+  hide(pdfImgDropzoneSection);
+  hide(pdfImgErrorCard);
+  pdfImgProgressBar.style.width = '0%';
+  pdfImgProgressText.textContent = text;
+  show(pdfImgProgressWrapper);
+}
+
+function setPdfImgProgress(pct, text) {
+  pdfImgProgressBar.style.width = Math.min(100, pct) + '%';
+  if (text) pdfImgProgressText.textContent = text;
+}
+
+function showPdfImgError(msg) {
+  hide(pdfImgProgressWrapper);
+  pdfImgErrorMsg.textContent = msg;
+  show(pdfImgErrorCard);
+}
+
+function hidePdfImgError() {
+  hide(pdfImgErrorCard);
+}
+
+function showPdfImgWorkspace() {
+  hide(pdfImgDropzoneSection);
+  hide(pdfImgProgressWrapper);
+  hide(pdfImgErrorCard);
+  show(pdfImgSection);
+}
+
+function showPdfImgDropzone() {
+  show(pdfImgDropzoneSection);
+  hide(pdfImgSection);
+  hide(pdfImgProgressWrapper);
+  hide(pdfImgErrorCard);
+}
+
+function buildDownloadIconSvg() {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">' +
+      '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M7 10l5 5 5-5M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</svg>',
+    'image/svg+xml'
+  );
+  return doc.documentElement;
+}
+
+function resetPdfImgRangeUI() {
+  if (!pdfImgRangeInput) return;
+  pdfImgRangeInput.value = '';
+  pdfImgRangeInput.classList.remove('is-invalid');
+  pdfImgRangeHint.textContent = 'Ej. 1-3, 5';
+  pdfImgRangeHint.className = 'edit-range-hint';
+}
+
+function updatePdfImgSelectionUI() {
+  const selectedCount = pdfImgPages.filter(p => p.selected).length;
+  pdfImgSelectedInfo.textContent = `${selectedCount} de ${pdfImgPages.length} seleccionada${selectedCount === 1 ? '' : 's'}`;
+  pdfImgConvertBtn.disabled = selectedCount === 0;
+
+  if (selectedCount === 0) {
+    pdfImgConvertBtnLabel.textContent = 'Selecciona al menos 1 página';
+  } else if (selectedCount === 1) {
+    pdfImgConvertBtnLabel.textContent = `Descargar Imagen (.${pdfImgFormat})`;
+  } else if (window.JSZip) {
+    pdfImgConvertBtnLabel.textContent = `Descargar ${selectedCount} Imágenes (.zip)`;
+  } else {
+    pdfImgConvertBtnLabel.textContent = `Descargar ${selectedCount} Imágenes (.${pdfImgFormat})`;
+  }
+}
+
+function triggerBlobDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+function canvasToBlob(canvas, mimeType, quality) {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(
+      (blob) => {
+        if (blob) resolve(blob);
+        else reject(new Error('No se pudo codificar la imagen generada.'));
+      },
+      mimeType,
+      quality
+    );
+  });
+}
+
+async function renderPdfPageToBlob(pdfDoc, pageNumber, scale, format) {
+  const page = await pdfDoc.getPage(pageNumber);
+  const viewport = page.getViewport({ scale });
+
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.floor(viewport.width));
+  canvas.height = Math.max(1, Math.floor(viewport.height));
+  const ctx = canvas.getContext('2d');
+
+  // Fill white background so transparent PDF pages never render black in JPG/PNG
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  await page.render({ canvasContext: ctx, viewport }).promise;
+
+  const mimeType = format === 'jpg' ? 'image/jpeg' : 'image/png';
+  const quality = format === 'jpg' ? 0.92 : undefined;
+  const blob = await canvasToBlob(canvas, mimeType, quality);
+
+  // Release canvas backing memory promptly
+  canvas.width = 0;
+  canvas.height = 0;
+
+  return blob;
+}
+
+function getPdfImgBaseName() {
+  const raw = pdfImgFile ? pdfImgFile.name.replace(/\.pdf$/i, '') : 'documento';
+  return sanitiseName(raw)
+    .replace(/[^a-z0-9_\-\u00C0-\u024F ]/gi, '_')
+    .trim() || 'documento';
+}
+
+async function loadPdfToImage(file) {
+  const result = await validateFile(file);
+  if (!result.ok) {
+    showPdfImgError(result.reason);
+    return;
+  }
+
+  showPdfImgProgress('Cargando PDF y generando vistas previas…');
+
+  try {
+    if (pdfImgDoc) {
+      try { await pdfImgDoc.destroy(); } catch { /* ignore */ }
+      pdfImgDoc = null;
+    }
+
+    pdfImgFile = file;
+    pdfImgFilename.textContent = sanitiseName(file.name);
+
+    const arrayBuffer = await readFileAsArrayBuffer(file);
+
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+    } else {
+      throw new Error('La librería PDF.js no está disponible.');
+    }
+
+    const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer.slice(0) });
+    pdfImgDoc = await loadingTask.promise;
+    const numPages = pdfImgDoc.numPages;
+
+    pdfImgPages = [];
+
+    for (let i = 1; i <= numPages; i++) {
+      const pct = Math.round((i / numPages) * 90);
+      setPdfImgProgress(pct, `Generando vista previa de página ${i} de ${numPages}…`);
+
+      const page = await pdfImgDoc.getPage(i);
+      const baseViewport = page.getViewport({ scale: 1 });
+      const thumbViewport = page.getViewport({ scale: 0.35 });
+
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.floor(thumbViewport.width));
+      canvas.height = Math.max(1, Math.floor(thumbViewport.height));
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      await page.render({ canvasContext: ctx, viewport: thumbViewport }).promise;
+
+      pdfImgPages.push({
+        pageNumber: i,
+        baseWidth: baseViewport.width,
+        baseHeight: baseViewport.height,
+        selected: true,
+        thumbCanvas: canvas,
+      });
+    }
+
+    setPdfImgProgress(100, '¡Listo!');
+    resetPdfImgRangeUI();
+    showPdfImgWorkspace();
+    renderPdfImgGrid();
+
+  } catch (err) {
+    console.error('[UniPDF] loadPdfToImage error:', err);
+    showPdfImgError('No se pudo cargar el PDF. Revisa que el archivo no esté cifrado ni dañado.');
+  }
+}
+
+function renderPdfImgGrid() {
+  pdfImgGrid.replaceChildren();
+  pdfImgPageCount.textContent = `${pdfImgPages.length} página${pdfImgPages.length === 1 ? '' : 's'}`;
+
+  pdfImgPages.forEach((pageItem) => {
+    const card = buildPdfImgCard(pageItem);
+    pdfImgGrid.appendChild(card);
+  });
+
+  updatePdfImgSelectionUI();
+}
+
+function buildPdfImgCard(pageItem) {
+  const card = document.createElement('div');
+  card.className = 'page-card page-card-selectable' + (pageItem.selected ? ' selected' : '');
+  card.setAttribute('role', 'listitem');
+
+  // Header: Checkbox + Direct single-page download button
+  const header = document.createElement('div');
+  header.className = 'page-card-header';
+
+  const checkbox = document.createElement('input');
+  checkbox.type = 'checkbox';
+  checkbox.className = 'page-card-checkbox';
+  checkbox.checked = pageItem.selected;
+  checkbox.setAttribute('aria-label', `Incluir página ${pageItem.pageNumber}`);
+  checkbox.addEventListener('change', (e) => {
+    e.stopPropagation();
+    pageItem.selected = checkbox.checked;
+    card.classList.toggle('selected', pageItem.selected);
+    updatePdfImgSelectionUI();
+  });
+
+  const downloadOneBtn = document.createElement('button');
+  downloadOneBtn.type = 'button';
+  downloadOneBtn.className = 'page-card-download';
+  downloadOneBtn.setAttribute('title', `Descargar página ${pageItem.pageNumber} en ${pdfImgFormat.toUpperCase()}`);
+  downloadOneBtn.setAttribute('aria-label', `Descargar página ${pageItem.pageNumber}`);
+  downloadOneBtn.appendChild(buildDownloadIconSvg());
+  downloadOneBtn.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    await downloadSinglePdfPage(pageItem.pageNumber);
+  });
+
+  header.appendChild(checkbox);
+  header.appendChild(downloadOneBtn);
+
+  // Body: Thumbnail preview
+  const body = document.createElement('div');
+  body.className = 'page-card-body';
+
+  const thumbCanvas = document.createElement('canvas');
+  thumbCanvas.className = 'page-card-canvas';
+  thumbCanvas.width = pageItem.thumbCanvas.width;
+  thumbCanvas.height = pageItem.thumbCanvas.height;
+  thumbCanvas.getContext('2d').drawImage(pageItem.thumbCanvas, 0, 0);
+
+  body.appendChild(thumbCanvas);
+
+  // Footer: Page number + Output resolution dimensions
+  const footer = document.createElement('div');
+  footer.className = 'page-card-footer';
+
+  const badge = document.createElement('span');
+  badge.className = 'page-card-badge';
+  badge.textContent = `Pág. ${pageItem.pageNumber}`;
+
+  const outW = Math.round(pageItem.baseWidth * pdfImgScale);
+  const outH = Math.round(pageItem.baseHeight * pdfImgScale);
+  const dims = document.createElement('span');
+  dims.className = 'page-card-orig';
+  dims.textContent = `${outW}×${outH}`;
+
+  footer.appendChild(badge);
+  footer.appendChild(dims);
+
+  card.appendChild(header);
+  card.appendChild(body);
+  card.appendChild(footer);
+
+  // Click card to toggle selection
+  card.addEventListener('click', (e) => {
+    if (e.target === checkbox || e.target === downloadOneBtn || downloadOneBtn.contains(e.target)) return;
+    pageItem.selected = !pageItem.selected;
+    checkbox.checked = pageItem.selected;
+    card.classList.toggle('selected', pageItem.selected);
+    updatePdfImgSelectionUI();
+  });
+
+  return card;
+}
+
+async function downloadSinglePdfPage(pageNumber) {
+  if (!pdfImgDoc) return;
+  showPdfImgProgress(`Generando imagen de la página ${pageNumber}…`);
+
+  try {
+    setPdfImgProgress(45, `Renderizando página ${pageNumber} en ${pdfImgFormat.toUpperCase()} (${pdfImgScale}×)…`);
+    const blob = await renderPdfPageToBlob(pdfImgDoc, pageNumber, pdfImgScale, pdfImgFormat);
+    const filename = `${getPdfImgBaseName()}_pag_${pageNumber}.${pdfImgFormat}`;
+
+    setPdfImgProgress(100, '¡Listo!');
+    triggerBlobDownload(blob, filename);
+
+    setTimeout(() => {
+      showPdfImgWorkspace();
+    }, 600);
+  } catch (err) {
+    console.error('[UniPDF] downloadSinglePdfPage error:', err);
+    showPdfImgError(err.message || 'No se pudo generar la imagen de la página.');
+  }
+}
+
+async function convertPdfToImages() {
+  const selectedPages = pdfImgPages.filter(p => p.selected);
+  if (!pdfImgDoc || selectedPages.length === 0) {
+    showPdfImgError('Selecciona al menos 1 página para convertir a imagen.');
+    return;
+  }
+
+  if (selectedPages.length === 1) {
+    await downloadSinglePdfPage(selectedPages[0].pageNumber);
+    return;
+  }
+
+  showPdfImgProgress('Iniciando conversión de páginas…');
+
+  try {
+    const baseName = getPdfImgBaseName();
+    const padLen = String(pdfImgPages.length).length;
+
+    if (window.JSZip) {
+      const zip = new window.JSZip();
+
+      for (let i = 0; i < selectedPages.length; i++) {
+        const pageItem = selectedPages[i];
+        const pct = Math.round(((i + 1) / selectedPages.length) * 85);
+        setPdfImgProgress(
+          pct,
+          `Convirtiendo página ${pageItem.pageNumber} (${i + 1} de ${selectedPages.length})…`
+        );
+
+        const blob = await renderPdfPageToBlob(pdfImgDoc, pageItem.pageNumber, pdfImgScale, pdfImgFormat);
+        const pageStr = String(pageItem.pageNumber).padStart(padLen, '0');
+        zip.file(`${baseName}_pag_${pageStr}.${pdfImgFormat}`, blob);
+      }
+
+      setPdfImgProgress(92, 'Empaquetando imágenes en archivo ZIP…');
+      const zipBlob = await zip.generateAsync({ type: 'blob' });
+
+      setPdfImgProgress(100, '¡Listo!');
+      triggerBlobDownload(zipBlob, `${baseName}_imagenes.zip`);
+    } else {
+      // Fallback if JSZip CDN is unreachable: download each image sequentially
+      for (let i = 0; i < selectedPages.length; i++) {
+        const pageItem = selectedPages[i];
+        const pct = Math.round(((i + 1) / selectedPages.length) * 95);
+        setPdfImgProgress(
+          pct,
+          `Descargando página ${pageItem.pageNumber} (${i + 1} de ${selectedPages.length})…`
+        );
+
+        const blob = await renderPdfPageToBlob(pdfImgDoc, pageItem.pageNumber, pdfImgScale, pdfImgFormat);
+        const pageStr = String(pageItem.pageNumber).padStart(padLen, '0');
+        triggerBlobDownload(blob, `${baseName}_pag_${pageStr}.${pdfImgFormat}`);
+        await new Promise((r) => setTimeout(r, 150));
+      }
+      setPdfImgProgress(100, '¡Listo!');
+    }
+
+    setTimeout(() => {
+      showPdfImgWorkspace();
+    }, 900);
+
+  } catch (err) {
+    console.error('[UniPDF] convertPdfToImages error:', err);
+    showPdfImgError(err.message || 'Ocurrió un error al convertir el PDF a imágenes.');
+  }
+}
+
+// Selection & format controls
+pdfImgSelectAllBtn.addEventListener('click', () => {
+  const allSelected = pdfImgPages.length > 0 && pdfImgPages.every(p => p.selected);
+  pdfImgPages.forEach(p => { p.selected = !allSelected; });
+  renderPdfImgGrid();
+});
+
+pdfImgInvertSelectBtn.addEventListener('click', () => {
+  pdfImgPages.forEach(p => { p.selected = !p.selected; });
+  renderPdfImgGrid();
+});
+
+function setPdfImgFormat(format) {
+  pdfImgFormat = format;
+  pdfImgFormatPngBtn.classList.toggle('active', format === 'png');
+  pdfImgFormatPngBtn.setAttribute('aria-checked', String(format === 'png'));
+  pdfImgFormatJpgBtn.classList.toggle('active', format === 'jpg');
+  pdfImgFormatJpgBtn.setAttribute('aria-checked', String(format === 'jpg'));
+  updatePdfImgSelectionUI();
+}
+
+pdfImgFormatPngBtn.addEventListener('click', () => setPdfImgFormat('png'));
+pdfImgFormatJpgBtn.addEventListener('click', () => setPdfImgFormat('jpg'));
+
+function setPdfImgScale(scale) {
+  pdfImgScale = scale;
+  const map = [
+    [pdfImgScale1Btn, 1.5],
+    [pdfImgScale2Btn, 2],
+    [pdfImgScale3Btn, 3],
+  ];
+  map.forEach(([btn, val]) => {
+    btn.classList.toggle('active', val === scale);
+    btn.setAttribute('aria-checked', String(val === scale));
+  });
+  if (pdfImgPages.length > 0) {
+    renderPdfImgGrid();
+  }
+}
+
+pdfImgScale1Btn.addEventListener('click', () => setPdfImgScale(1.5));
+pdfImgScale2Btn.addEventListener('click', () => setPdfImgScale(2));
+pdfImgScale3Btn.addEventListener('click', () => setPdfImgScale(3));
+
+// Range selection for PDF → Imagen
+function applyPdfImgRangeSelection() {
+  const val = pdfImgRangeInput.value;
+  const maxPages = pdfImgPages.length;
+  const result = parsePageRange(val, maxPages);
+
+  if (!result.valid) {
+    pdfImgRangeInput.classList.add('is-invalid');
+    pdfImgRangeHint.textContent = '❌ ' + result.message;
+    pdfImgRangeHint.className = 'edit-range-hint is-error';
+    return;
+  }
+
+  pdfImgRangeInput.classList.remove('is-invalid');
+
+  if (val.trim() === '') {
+    resetPdfImgRangeUI();
+    return;
+  }
+
+  const indexSet = new Set(result.indices);
+  pdfImgPages.forEach((p, idx) => {
+    p.selected = indexSet.has(idx);
+  });
+
+  pdfImgRangeHint.textContent = result.message;
+  pdfImgRangeHint.className = 'edit-range-hint is-success';
+  renderPdfImgGrid();
+}
+
+pdfImgRangeInput.addEventListener('keydown', (e) => {
+  const allowedKeys = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab', 'Home', 'End', 'Enter'];
+  if (allowedKeys.includes(e.key) || e.ctrlKey || e.metaKey) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      applyPdfImgRangeSelection();
+    }
+    return;
+  }
+  if (e.key.length === 1 && !/^[0-9,\- ]$/.test(e.key)) {
+    e.preventDefault();
+  }
+});
+
+pdfImgRangeInput.addEventListener('input', () => {
+  const cleaned = pdfImgRangeInput.value.replace(/[^0-9,\- ]/g, '');
+  if (cleaned !== pdfImgRangeInput.value) {
+    pdfImgRangeInput.value = cleaned;
+  }
+  if (pdfImgRangeInput.classList.contains('is-invalid')) {
+    pdfImgRangeInput.classList.remove('is-invalid');
+    pdfImgRangeHint.className = 'edit-range-hint';
+    pdfImgRangeHint.textContent = 'Ej. 1-3, 5';
+  }
+});
+
+pdfImgApplyRangeBtn.addEventListener('click', applyPdfImgRangeSelection);
+
+pdfImgChangePdfBtn.addEventListener('click', async () => {
+  if (pdfImgDoc) {
+    try { await pdfImgDoc.destroy(); } catch { /* ignore */ }
+    pdfImgDoc = null;
+  }
+  pdfImgFile = null;
+  pdfImgPages = [];
+  pdfImgFileInput.value = '';
+  resetPdfImgRangeUI();
+  showPdfImgDropzone();
+});
+
+// Dropzone event listeners for PDF → Imagen
+pdfImgDropzone.addEventListener('dragover', (e) => {
+  e.preventDefault();
+  pdfImgDropzone.classList.add('drag-over');
+});
+pdfImgDropzone.addEventListener('dragleave', (e) => {
+  if (!pdfImgDropzone.contains(e.relatedTarget)) pdfImgDropzone.classList.remove('drag-over');
+});
+pdfImgDropzone.addEventListener('drop', async (e) => {
+  e.preventDefault();
+  pdfImgDropzone.classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file) await loadPdfToImage(file);
+});
+pdfImgDropzone.addEventListener('click', () => pdfImgFileInput.click());
+pdfImgDropzone.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pdfImgFileInput.click(); }
+});
+pdfImgBrowseBtn.addEventListener('click', (e) => { e.stopPropagation(); pdfImgFileInput.click(); });
+pdfImgFileInput.addEventListener('change', async () => {
+  if (pdfImgFileInput.files[0]) await loadPdfToImage(pdfImgFileInput.files[0]);
+  pdfImgFileInput.value = '';
+});
+
+pdfImgErrorRetryBtn.addEventListener('click', () => {
+  hidePdfImgError();
+  if (pdfImgPages.length > 0) showPdfImgWorkspace();
+  else showPdfImgDropzone();
+});
+
+pdfImgConvertBtn.addEventListener('click', convertPdfToImages);
+
