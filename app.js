@@ -284,13 +284,13 @@ function showProgress(text = 'Procesando…') {
   hide(filelistSection);
   hide(successCard);
   hide(errorCard);
-  progressBar.style.width = '0%';
+  progressBar.style.transform = 'scaleX(0)';
   progressText.textContent = text;
   show(progressWrapper);
 }
 
 function setProgress(pct, text) {
-  progressBar.style.width = Math.min(100, pct) + '%';
+  progressBar.style.transform = `scaleX(${Math.max(0, Math.min(100, pct)) / 100})`;
   if (text) progressText.textContent = text;
 }
 
@@ -459,7 +459,7 @@ async function mergePDFs() {
     setProgress(100, '¡Listo!');
 
     const totalSize = formatBytes(pdfBytes.byteLength);
-    showSuccess(`${files.length} archivos · ${totalPages} páginas · ${totalSize}`);
+    showSuccess(`${files.length} archivos, ${totalPages} páginas (${totalSize})`);
 
   } catch (err) {
     // Log for developer; generic message to user
@@ -605,13 +605,13 @@ function showEditProgress(text = 'Procesando PDF…') {
   hide(editSection);
   hide(editDropzoneSection);
   hide(editErrorCard);
-  editProgressBar.style.width = '0%';
+  editProgressBar.style.transform = 'scaleX(0)';
   editProgressText.textContent = text;
   show(editProgressWrapper);
 }
 
 function setEditProgress(pct, text) {
-  editProgressBar.style.width = Math.min(100, pct) + '%';
+  editProgressBar.style.transform = `scaleX(${Math.max(0, Math.min(100, pct)) / 100})`;
   if (text) editProgressText.textContent = text;
 }
 
@@ -968,7 +968,7 @@ function parsePageRange(str, maxPages) {
   return {
     valid: true,
     indices: Array.from(selectedIndices),
-    message: `✓ ${selectedIndices.size} página${selectedIndices.size === 1 ? '' : 's'} seleccionada${selectedIndices.size === 1 ? '' : 's'}`
+    message: `${selectedIndices.size} página${selectedIndices.size === 1 ? '' : 's'} seleccionada${selectedIndices.size === 1 ? '' : 's'}.`
   };
 }
 
@@ -981,7 +981,7 @@ function applyRangeSelection() {
 
   if (!result.valid) {
     editRangeInput.classList.add('is-invalid');
-    editRangeHint.textContent = '❌ ' + result.message;
+    editRangeHint.textContent = result.message;
     editRangeHint.className = 'edit-range-hint is-error';
     return;
   }
@@ -1208,7 +1208,7 @@ async function convertMdToPdf() {
   // ── Loading state ──
   mdConvertBtn.disabled = true;
   const originalHTML = mdConvertBtn.innerHTML;
-  mdConvertBtn.innerHTML = '<span style="opacity:.75">⏳</span> Generando PDF…';
+  mdConvertBtn.textContent = 'Generando PDF…';
   hideMdError();
 
   try {
@@ -1444,13 +1444,13 @@ function showImgProgress(text = 'Procesando imágenes…') {
   hide(imgSection);
   hide(imgDropzoneSection);
   hide(imgErrorCard);
-  imgProgressBar.style.width = '0%';
+  imgProgressBar.style.transform = 'scaleX(0)';
   imgProgressText.textContent = text;
   show(imgProgressWrapper);
 }
 
 function setImgProgress(pct, text) {
-  imgProgressBar.style.width = Math.min(100, pct) + '%';
+  imgProgressBar.style.transform = `scaleX(${Math.max(0, Math.min(100, pct)) / 100})`;
   if (text) imgProgressText.textContent = text;
 }
 
@@ -1861,13 +1861,13 @@ function showPdfImgProgress(text = 'Procesando PDF…') {
   hide(pdfImgSection);
   hide(pdfImgDropzoneSection);
   hide(pdfImgErrorCard);
-  pdfImgProgressBar.style.width = '0%';
+  pdfImgProgressBar.style.transform = 'scaleX(0)';
   pdfImgProgressText.textContent = text;
   show(pdfImgProgressWrapper);
 }
 
 function setPdfImgProgress(pct, text) {
-  pdfImgProgressBar.style.width = Math.min(100, pct) + '%';
+  pdfImgProgressBar.style.transform = `scaleX(${Math.max(0, Math.min(100, pct)) / 100})`;
   if (text) pdfImgProgressText.textContent = text;
 }
 
@@ -2287,7 +2287,7 @@ function applyPdfImgRangeSelection() {
 
   if (!result.valid) {
     pdfImgRangeInput.classList.add('is-invalid');
-    pdfImgRangeHint.textContent = '❌ ' + result.message;
+    pdfImgRangeHint.textContent = result.message;
     pdfImgRangeHint.className = 'edit-range-hint is-error';
     return;
   }

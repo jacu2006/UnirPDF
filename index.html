@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UniPDF – Herramientas PDF</title>
+  <title>UniPDF: Herramientas PDF locales</title>
   <meta name="description" content="Une PDFs, edita páginas, convierte imágenes a PDF, PDF a imágenes y Markdown a PDF de forma rápida y gratuita, sin subir tus archivos a ningún servidor." />
   <script>
     (function () {
@@ -21,7 +21,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
   <!-- pdf-lib v1.17.1 from jsDelivr with SRI hash -->
   <!-- TODO(security): Pin to exact patch version and update SRI hash when upgrading. -->
   <script
@@ -44,152 +44,165 @@
 
   <!-- ===== HEADER ===== -->
   <header class="header">
-    <div class="header-actions">
-      <button class="theme-toggle" id="themeToggleBtn" type="button" aria-label="Cambiar a tema claro" title="Cambiar tema">
-        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/>
-          <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span class="theme-toggle-label" id="themeToggleLabel">Tema claro</span>
-      </button>
+    <div class="container header-inner">
+      <div class="header-brand">
+        <div class="logo">
+          <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="currentColor" class="logo-mark-bg"/>
+            <path d="M11 9h9l6 6v12a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2z" stroke="currentColor" class="logo-mark-stroke" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+            <path d="M20 9v6h6" stroke="currentColor" class="logo-mark-stroke" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+            <path d="M13.5 20h9M13.5 24h5.5" stroke="currentColor" class="logo-mark-stroke" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <div class="logo-copy">
+            <h1 class="logo-text">UniPDF</h1>
+            <p class="header-sub">Herramientas PDF locales en tu navegador</p>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggleBtn" type="button" aria-label="Cambiar a tema claro" title="Cambiar tema">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="theme-toggle-label" id="themeToggleLabel">Tema claro</span>
+        </button>
+      </div>
     </div>
-    <div class="logo">
-      <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect width="36" height="36" rx="10" fill="url(#grad)"/>
-        <defs>
-          <linearGradient id="grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#6366f1"/>
-            <stop offset="100%" stop-color="#8b5cf6"/>
-          </linearGradient>
-        </defs>
-        <path d="M10 9h10l6 6v12a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2z" stroke="white" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
-        <path d="M20 9v7h6" stroke="white" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
-        <path d="M14 20h8M14 24h5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
-      </svg>
-      <span class="logo-text">UniPDF</span>
-    </div>
-    <p class="header-sub">Herramientas PDF sin salir del navegador</p>
   </header>
 
   <!-- ===== TABS ===== -->
   <nav class="tabs-nav" role="tablist" aria-label="Herramientas disponibles">
-    <button class="tab-btn tab-active" id="tabMerge" role="tab" aria-selected="true" aria-controls="panelMerge" type="button">
-      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="width:18px;height:18px;flex-shrink:0;"><path d="M4 5h5M4 10h5M4 15h5M11 5h5M11 10h5M11 15h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <span>Unir PDFs</span>
-    </button>
-    <button class="tab-btn" id="tabEdit" role="tab" aria-selected="false" aria-controls="panelEdit" type="button">
-      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="width:18px;height:18px;flex-shrink:0;">
-        <path d="M4 3h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.6"/>
-        <path d="M7 7h6M7 10h6M7 13h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-      <span>Editar PDF</span>
-    </button>
-    <button class="tab-btn" id="tabImg" role="tab" aria-selected="false" aria-controls="panelImg" type="button">
-      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="width:18px;height:18px;flex-shrink:0;">
-        <path d="M4 3h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.6"/>
-        <circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/>
-        <path d="M16 14l-4-4-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>Imágenes → PDF</span>
-    </button>
-    <button class="tab-btn" id="tabPdfToImg" role="tab" aria-selected="false" aria-controls="panelPdfToImg" type="button">
-      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="width:18px;height:18px;flex-shrink:0;">
-        <path d="M11 3H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8l-5-5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-        <circle cx="8" cy="10.5" r="1.2" fill="currentColor"/>
-        <path d="M15 15.5l-3.2-3.2-4.3 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>PDF → Imagen</span>
-    </button>
-    <button class="tab-btn" id="tabMd" role="tab" aria-selected="false" aria-controls="panelMd" type="button">
-      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="width:18px;height:18px;flex-shrink:0;"><path d="M3 4h14M3 8h9M3 12h11M3 16h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <span>MD → PDF</span>
-    </button>
+    <div class="container tabs-inner">
+      <button class="tab-btn tab-active" id="tabMerge" role="tab" aria-selected="true" aria-controls="panelMerge" type="button">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 5h5M4 10h5M4 15h5M11 5h5M11 10h5M11 15h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Unir PDFs</span>
+      </button>
+      <button class="tab-btn" id="tabEdit" role="tab" aria-selected="false" aria-controls="panelEdit" type="button">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 3h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M7 7h6M7 10h6M7 13h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span>Editar PDF</span>
+      </button>
+      <button class="tab-btn" id="tabImg" role="tab" aria-selected="false" aria-controls="panelImg" type="button">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 3h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/>
+          <path d="M16 14l-4-4-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Imágenes a PDF</span>
+      </button>
+      <button class="tab-btn" id="tabPdfToImg" role="tab" aria-selected="false" aria-controls="panelPdfToImg" type="button">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M11 3H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8l-5-5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="8" cy="10.5" r="1.2" fill="currentColor"/>
+          <path d="M15 15.5l-3.2-3.2-4.3 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>PDF a imagen</span>
+      </button>
+      <button class="tab-btn" id="tabMd" role="tab" aria-selected="false" aria-controls="panelMd" type="button">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 4h14M3 8h9M3 12h11M3 16h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>MD a PDF</span>
+      </button>
+    </div>
   </nav>
 
   <!-- ===== MAIN ===== -->
-  <main class="main">
+  <main class="main container">
 
     <!-- ══════════ PANEL: UNIR PDFs ══════════ -->
     <div id="panelMerge" role="tabpanel" aria-labelledby="tabMerge">
 
-    <!-- DROP ZONE -->
-    <section class="dropzone-wrapper" id="dropzoneSection" aria-label="Zona de carga de archivos PDF">
-      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-describedby="dropzoneHint">
-        <div class="dropzone-icon" aria-hidden="true">
-          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M32 44V20M32 20l-8 8M32 20l8 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M16 48h32" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <!-- DROP ZONE -->
+      <section class="dropzone-wrapper" id="dropzoneSection" aria-label="Zona de carga de archivos PDF">
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-describedby="dropzoneHint">
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 28V10M20 10l-7 7M20 10l7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 31h22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="dropzone-copy">
+            <p class="dropzone-title">Arrastra tus archivos PDF aquí</p>
+            <p class="dropzone-sub" id="dropzoneHint">o haz clic para seleccionar varios documentos desde tu equipo</p>
+          </div>
+          <button class="btn btn-outline" id="browseBtn" type="button">Seleccionar PDFs</button>
+          <input type="file" id="fileInput" accept=".pdf,application/pdf" multiple aria-label="Seleccionar archivos PDF" hidden />
+        </div>
+      </section>
+
+      <!-- FILE LIST -->
+      <section class="filelist-section" id="filelistSection" aria-label="Lista de archivos PDF cargados" hidden>
+        <div class="filelist-header">
+          <div class="filelist-title-wrap">
+            <h2 class="filelist-title">Archivos cargados</h2>
+            <span class="badge" id="fileCount">0</span>
+          </div>
+          <div class="filelist-actions">
+            <button class="btn btn-ghost btn-sm" id="addMoreBtn" type="button">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>Añadir más</span>
+            </button>
+            <button class="btn btn-ghost btn-sm btn-danger" id="clearAllBtn" type="button">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2M6 6l1 10h6l1-10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Eliminar todo</span>
+            </button>
+          </div>
+        </div>
+        <p class="filelist-hint">Arrastra los elementos para cambiar el orden en que se unirán en el PDF final.</p>
+        <ul class="filelist" id="fileList" role="list" aria-label="Archivos PDF para unir"></ul>
+
+        <!-- MERGE BUTTON -->
+        <div class="merge-bar">
+          <button class="btn btn-primary btn-large" id="mergeBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m10 0h3a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Unir PDFs</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- PROGRESS -->
+      <div class="progress-wrapper" id="progressWrapper" hidden aria-live="polite">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <p class="progress-text" id="progressText">Procesando…</p>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="success-card" id="successCard" hidden aria-live="polite">
+        <div class="success-icon" aria-hidden="true">
+          <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="28" cy="28" r="26" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M18 28l7 7 13-13" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <p class="dropzone-title">Arrastra tus PDFs aquí</p>
-        <p class="dropzone-sub" id="dropzoneHint">o haz clic para seleccionar archivos</p>
-        <button class="btn btn-outline" id="browseBtn" type="button">Seleccionar PDFs</button>
-        <input type="file" id="fileInput" accept=".pdf,application/pdf" multiple aria-label="Seleccionar archivos PDF" hidden />
-      </div>
-    </section>
-
-    <!-- FILE LIST -->
-    <section class="filelist-section" id="filelistSection" aria-label="Lista de archivos PDF cargados" hidden>
-      <div class="filelist-header">
-        <h2 class="filelist-title">Archivos <span class="badge" id="fileCount">0</span></h2>
-        <div class="filelist-actions">
-          <button class="btn btn-ghost" id="addMoreBtn" type="button">+ Añadir más</button>
-          <button class="btn btn-ghost btn-danger" id="clearAllBtn" type="button">Eliminar todo</button>
+        <h2 class="success-title">PDF unido correctamente</h2>
+        <p class="success-sub" id="successInfo"></p>
+        <div class="success-actions">
+          <button class="btn btn-primary" id="downloadBtn" type="button">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 16h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Descargar PDF</span>
+          </button>
+          <button class="btn btn-outline" id="newMergeBtn" type="button">Unir otros archivos</button>
         </div>
       </div>
-      <p class="filelist-hint">Arrastra para reordenar · El orden de la lista es el orden de unión</p>
-      <ul class="filelist" id="fileList" role="list" aria-label="Archivos PDF para unir"></ul>
 
-      <!-- MERGE BUTTON -->
-      <div class="merge-bar">
-        <button class="btn btn-primary btn-large" id="mergeBtn" type="button">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m10 0h3a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          Unir PDFs
-        </button>
-      </div>
-    </section>
-
-    <!-- PROGRESS -->
-    <div class="progress-wrapper" id="progressWrapper" hidden aria-live="polite">
-      <div class="progress-bar-track">
-        <div class="progress-bar-fill" id="progressBar"></div>
-      </div>
-      <p class="progress-text" id="progressText">Procesando…</p>
-    </div>
-
-    <!-- SUCCESS -->
-    <div class="success-card" id="successCard" hidden aria-live="polite">
-      <div class="success-icon" aria-hidden="true">
-        <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="28" cy="28" r="28" fill="url(#sg)"/>
-          <defs>
-            <linearGradient id="sg" x1="0" y1="0" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#22c55e"/>
-              <stop offset="100%" stop-color="#16a34a"/>
-            </linearGradient>
-          </defs>
-          <path d="M18 28l8 8 12-12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- ERROR -->
+      <div class="error-card" id="errorCard" hidden role="alert" aria-live="assertive">
+        <svg class="error-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3L2 20h20L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M12 9v5M12 17.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         </svg>
+        <p class="error-msg" id="errorMsg">Ha ocurrido un error.</p>
+        <button class="btn btn-ghost btn-sm" id="errorRetryBtn" type="button">Reintentar</button>
       </div>
-      <h2 class="success-title">¡PDF unido con éxito!</h2>
-      <p class="success-sub" id="successInfo"></p>
-      <div class="success-actions">
-        <button class="btn btn-primary" id="downloadBtn" type="button">⬇ Descargar PDF</button>
-        <button class="btn btn-ghost" id="newMergeBtn" type="button">Unir otros archivos</button>
-      </div>
-    </div>
-
-    <!-- ERROR -->
-    <div class="error-card" id="errorCard" hidden role="alert" aria-live="assertive">
-      <span class="error-icon" aria-hidden="true">⚠️</span>
-      <p class="error-msg" id="errorMsg">Ha ocurrido un error.</p>
-      <button class="btn btn-ghost" id="errorRetryBtn" type="button">Reintentar</button>
-    </div>
 
     </div><!-- /panelMerge -->
 
@@ -200,13 +213,15 @@
       <section class="dropzone-wrapper" id="editDropzoneSection" aria-label="Zona de carga de archivo PDF a editar">
         <div class="dropzone" id="editDropzone" tabindex="0" role="button" aria-describedby="editDropzoneHint">
           <div class="dropzone-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M32 44V20M32 20l-8 8M32 20l8 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M16 48h32" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 28V10M20 10l-7 7M20 10l7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 31h22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
             </svg>
           </div>
-          <p class="dropzone-title">Arrastra el PDF que deseas editar</p>
-          <p class="dropzone-sub" id="editDropzoneHint">Reordena páginas, elimina las que no necesites y descarga tu nuevo PDF</p>
+          <div class="dropzone-copy">
+            <p class="dropzone-title">Arrastra el PDF que deseas editar</p>
+            <p class="dropzone-sub" id="editDropzoneHint">Reordena páginas, rótalas o elimina las que no necesites</p>
+          </div>
           <button class="btn btn-outline" id="editBrowseBtn" type="button">Seleccionar PDF</button>
           <input type="file" id="editFileInput" accept=".pdf,application/pdf" aria-label="Seleccionar archivo PDF para editar" hidden />
         </div>
@@ -221,8 +236,9 @@
             <span class="badge" id="editPageCount">0 páginas</span>
           </div>
           <div class="edit-toolbar-actions">
-            <button class="btn btn-ghost" id="editChangePdfBtn" type="button">
-              🔄 Cambiar PDF
+            <button class="btn btn-outline btn-sm" id="editChangePdfBtn" type="button">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10a6 6 0 0 1 10.3-4.2L16 7.5M16 4v3.5h-3.5M16 10a6 6 0 0 1-10.3 4.2L4 12.5M4 16v-3.5h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Cambiar PDF</span>
             </button>
           </div>
         </div>
@@ -231,31 +247,37 @@
         <div class="edit-controls-bar">
           <div class="edit-controls-group">
             <button class="btn btn-ghost btn-sm" id="editSelectAllBtn" type="button" title="Seleccionar o deseleccionar todas las páginas">
-              ✓ Seleccionar todo
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Seleccionar todo</span>
             </button>
             <button class="btn btn-ghost btn-sm" id="editInvertSelectBtn" type="button" title="Invertir selección actual">
-              🔄 Invertir selección
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 7h12M13 4l3 3-3 3M16 13H4M7 10l-3 3 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Invertir selección</span>
             </button>
             <button class="btn btn-ghost btn-sm btn-danger" id="editDeleteSelectedBtn" type="button" title="Eliminar páginas seleccionadas" disabled>
-              🗑️ Eliminar seleccionadas
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2M6 6l1 10h6l1-10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Eliminar seleccionadas</span>
             </button>
           </div>
           <div class="edit-controls-group">
             <button class="btn btn-ghost btn-sm" id="editInvertOrderBtn" type="button" title="Invertir el orden de las páginas">
-              ↔️ Invertir orden
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 4v12M4 13l3 3 3-3M13 16V4M10 7l3-3 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Invertir orden</span>
             </button>
             <button class="btn btn-ghost btn-sm" id="editResetOrderBtn" type="button" title="Restablecer orden y páginas originales">
-              ↩️ Restablecer orden
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 9H12a4 4 0 1 1 0 8H9M5 9l3-3M5 9l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Restablecer orden</span>
             </button>
             <button class="btn btn-ghost btn-sm" id="editRotateBtn" type="button" title="Rotar 90° páginas seleccionadas (o todas si no hay selección)">
-              ↻ Rotar 90°
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.5 7.5A6 6 0 1 0 16 12M16 4v3.5h-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Rotar 90°</span>
             </button>
           </div>
         </div>
 
         <!-- Range selection bar -->
         <div class="edit-range-bar">
-          <label for="editRangeInput" class="edit-range-label">Rango de páginas:</label>
+          <label for="editRangeInput" class="edit-range-label">Rango de páginas</label>
           <div class="edit-range-input-group">
             <input
               type="text"
@@ -266,14 +288,14 @@
               autocomplete="off"
               spellcheck="false"
             />
-            <button class="btn btn-primary btn-sm" id="editApplyRangeBtn" type="button">Seleccionar</button>
+            <button class="btn btn-outline btn-sm" id="editApplyRangeBtn" type="button">Seleccionar</button>
           </div>
           <span class="edit-range-hint" id="editRangeHint">Ej. 3-12, 22-45</span>
         </div>
 
         <!-- Grid of pages -->
         <div class="edit-page-grid-wrapper">
-          <p class="filelist-hint">💡 Arrastra las tarjetas para reordenar páginas · Marca casillas para acciones grupales</p>
+          <p class="filelist-hint">Arrastra las tarjetas para reordenar páginas y marca las casillas para acciones grupales.</p>
           <div class="edit-page-grid" id="editPageGrid" role="list"></div>
         </div>
 
@@ -284,7 +306,7 @@
               <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
               <path d="M17 21v-8H7v8M7 3v5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            Guardar PDF Editado
+            <span>Guardar PDF editado</span>
           </button>
         </div>
       </section>
@@ -299,85 +321,15 @@
 
       <!-- EDIT ERROR -->
       <div class="error-card" id="editErrorCard" hidden role="alert" aria-live="assertive">
-        <span class="error-icon" aria-hidden="true">⚠️</span>
+        <svg class="error-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3L2 20h20L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M12 9v5M12 17.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
         <p class="error-msg" id="editErrorMsg">Ha ocurrido un error.</p>
-        <button class="btn btn-ghost" id="editErrorRetryBtn" type="button">Cerrar</button>
+        <button class="btn btn-ghost btn-sm" id="editErrorRetryBtn" type="button">Cerrar</button>
       </div>
 
     </div><!-- /panelEdit -->
-
-    <!-- ══════════ PANEL: MD → PDF ══════════ -->
-    <div id="panelMd" role="tabpanel" aria-labelledby="tabMd" hidden>
-
-      <!-- MD DROP ZONE -->
-      <section class="dropzone-wrapper" id="mdDropzoneSection" aria-label="Zona de carga de archivo Markdown">
-        <div class="dropzone" id="mdDropzone" tabindex="0" role="button" aria-describedby="mdDropzoneHint">
-          <div class="dropzone-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M32 44V20M32 20l-8 8M32 20l8 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M16 48h32" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <p class="dropzone-title">Arrastra tu archivo <code class="code-tag">.md</code> aquí</p>
-          <p class="dropzone-sub" id="mdDropzoneHint">o haz clic para seleccionar · también puedes escribir directamente abajo</p>
-          <button class="btn btn-outline" id="mdBrowseBtn" type="button">Seleccionar .md</button>
-          <input type="file" id="mdFileInput" accept=".md,.markdown,text/markdown,text/plain" aria-label="Seleccionar archivo Markdown" hidden />
-        </div>
-      </section>
-
-      <!-- MD EDITOR + PREVIEW -->
-      <section class="md-editor-section" id="mdEditorSection" aria-label="Editor y vista previa Markdown">
-        <div class="md-toolbar">
-          <span class="md-toolbar-title">
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class="md-icon"><path d="M3 4h14M3 8h9M3 12h11M3 16h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            Editor Markdown
-          </span>
-          <div class="md-toolbar-actions">
-            <span class="md-filename" id="mdFilename">sin título</span>
-            <button class="btn btn-ghost" id="mdClearBtn" type="button">Limpiar</button>
-          </div>
-        </div>
-
-        <div class="md-workspace">
-          <!-- Editor -->
-          <div class="md-pane md-pane-editor">
-            <div class="md-pane-label">Markdown</div>
-            <textarea
-              id="mdEditor"
-              class="md-textarea"
-              spellcheck="false"
-              aria-label="Editor de Markdown"
-              placeholder="# Título\n\nEscribe tu contenido en **Markdown**…"
-            ></textarea>
-          </div>
-          <!-- Preview -->
-          <div class="md-pane md-pane-preview">
-            <div class="md-pane-label">Vista previa</div>
-            <div id="mdPreview" class="md-preview" aria-live="polite"></div>
-          </div>
-        </div>
-
-        <!-- Actions -->
-        <div class="merge-bar">
-          <button class="btn btn-primary btn-large" id="mdConvertBtn" type="button">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M14 2v6h6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M12 18v-6M9 15l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Convertir a PDF
-          </button>
-        </div>
-      </section>
-
-      <!-- MD ERROR -->
-      <div class="error-card" id="mdErrorCard" hidden role="alert" aria-live="assertive">
-        <span class="error-icon" aria-hidden="true">⚠️</span>
-        <p class="error-msg" id="mdErrorMsg">Ha ocurrido un error.</p>
-        <button class="btn btn-ghost" id="mdErrorRetryBtn" type="button">Cerrar</button>
-      </div>
-
-    </div><!-- /panelMd -->
 
     <!-- ══════════ PANEL: IMÁGENES → PDF ══════════ -->
     <div id="panelImg" role="tabpanel" aria-labelledby="tabImg" hidden>
@@ -386,13 +338,15 @@
       <section class="dropzone-wrapper" id="imgDropzoneSection" aria-label="Zona de carga de imágenes PNG, JPG, JPEG">
         <div class="dropzone" id="imgDropzone" tabindex="0" role="button" aria-describedby="imgDropzoneHint">
           <div class="dropzone-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M32 44V20M32 20l-8 8M32 20l8 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M16 48h32" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 28V10M20 10l-7 7M20 10l7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 31h22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
             </svg>
           </div>
-          <p class="dropzone-title">Arrastra tus imágenes aquí</p>
-          <p class="dropzone-sub" id="imgDropzoneHint">Admite archivos PNG, JPG y JPEG · Reordena y convierte a PDF</p>
+          <div class="dropzone-copy">
+            <p class="dropzone-title">Arrastra tus imágenes aquí</p>
+            <p class="dropzone-sub" id="imgDropzoneHint">Admite PNG, JPG y JPEG. Reordena las tarjetas y exporta en un PDF.</p>
+          </div>
           <button class="btn btn-outline" id="imgBrowseBtn" type="button">Seleccionar imágenes</button>
           <input type="file" id="imgFileInput" accept="image/png,image/jpeg,image/jpg,.png,.jpg,.jpeg" multiple aria-label="Seleccionar imágenes PNG, JPG o JPEG" hidden />
         </div>
@@ -407,15 +361,21 @@
             <span class="badge" id="imgCountBadge">0 imágenes</span>
           </div>
           <div class="edit-toolbar-actions">
-            <button class="btn btn-ghost" id="imgAddMoreBtn" type="button">+ Añadir más</button>
-            <button class="btn btn-ghost btn-danger" id="imgClearAllBtn" type="button">Eliminar todo</button>
+            <button class="btn btn-ghost btn-sm" id="imgAddMoreBtn" type="button">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>Añadir más</span>
+            </button>
+            <button class="btn btn-ghost btn-sm btn-danger" id="imgClearAllBtn" type="button">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2M6 6l1 10h6l1-10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Eliminar todo</span>
+            </button>
           </div>
         </div>
 
         <!-- Controls Bar: Margin options & Reorder -->
         <div class="edit-controls-bar">
           <div class="edit-controls-group">
-            <label class="edit-range-label" style="margin-right:.4rem;">Margen de página:</label>
+            <span class="edit-range-label">Margen de página</span>
             <div class="img-margin-toggle" role="radiogroup" aria-label="Opciones de margen">
               <button class="btn btn-sm btn-ghost img-margin-btn active" id="marginNoneBtn" type="button" role="radio" aria-checked="true">
                 Sin margen
@@ -427,17 +387,19 @@
           </div>
           <div class="edit-controls-group">
             <button class="btn btn-ghost btn-sm" id="imgInvertOrderBtn" type="button" title="Invertir el orden de las imágenes">
-              ↔️ Invertir orden
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 4v12M4 13l3 3 3-3M13 16V4M10 7l3-3 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Invertir orden</span>
             </button>
             <button class="btn btn-ghost btn-sm" id="imgResetOrderBtn" type="button" title="Restablecer orden inicial">
-              ↩️ Restablecer orden
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 9H12a4 4 0 1 1 0 8H9M5 9l3-3M5 9l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Restablecer orden</span>
             </button>
           </div>
         </div>
 
         <!-- Grid of images -->
         <div class="edit-page-grid-wrapper">
-          <p class="filelist-hint">💡 Arrastra las imágenes para reordenarlas en el PDF final</p>
+          <p class="filelist-hint">Arrastra las imágenes para definir el orden de aparición en el PDF.</p>
           <div class="edit-page-grid" id="imgGrid" role="list"></div>
         </div>
 
@@ -449,7 +411,7 @@
               <path d="M14 2v6h6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
               <path d="M12 18v-6M9 15l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            Convertir Imágenes a PDF
+            <span>Convertir imágenes a PDF</span>
           </button>
         </div>
       </section>
@@ -464,9 +426,12 @@
 
       <!-- IMAGE ERROR -->
       <div class="error-card" id="imgErrorCard" hidden role="alert" aria-live="assertive">
-        <span class="error-icon" aria-hidden="true">⚠️</span>
+        <svg class="error-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3L2 20h20L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M12 9v5M12 17.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
         <p class="error-msg" id="imgErrorMsg">Ha ocurrido un error.</p>
-        <button class="btn btn-ghost" id="imgErrorRetryBtn" type="button">Cerrar</button>
+        <button class="btn btn-ghost btn-sm" id="imgErrorRetryBtn" type="button">Cerrar</button>
       </div>
 
     </div><!-- /panelImg -->
@@ -478,13 +443,15 @@
       <section class="dropzone-wrapper" id="pdfImgDropzoneSection" aria-label="Zona de carga de archivo PDF para convertir a imágenes">
         <div class="dropzone" id="pdfImgDropzone" tabindex="0" role="button" aria-describedby="pdfImgDropzoneHint">
           <div class="dropzone-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M32 44V20M32 20l-8 8M32 20l8 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M16 48h32" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 28V10M20 10l-7 7M20 10l7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 31h22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
             </svg>
           </div>
-          <p class="dropzone-title">Arrastra el PDF que deseas convertir a imágenes</p>
-          <p class="dropzone-sub" id="pdfImgDropzoneHint">Convierte cada página a PNG o JPG de alta calidad sin salir del navegador</p>
+          <div class="dropzone-copy">
+            <p class="dropzone-title">Arrastra el PDF que deseas convertir a imágenes</p>
+            <p class="dropzone-sub" id="pdfImgDropzoneHint">Exporta cada página a PNG o JPG con resolución configurable</p>
+          </div>
           <button class="btn btn-outline" id="pdfImgBrowseBtn" type="button">Seleccionar PDF</button>
           <input type="file" id="pdfImgFileInput" accept=".pdf,application/pdf" aria-label="Seleccionar archivo PDF para convertir a imágenes" hidden />
         </div>
@@ -499,8 +466,9 @@
             <span class="badge" id="pdfImgPageCount">0 páginas</span>
           </div>
           <div class="edit-toolbar-actions">
-            <button class="btn btn-ghost" id="pdfImgChangePdfBtn" type="button">
-              🔄 Cambiar PDF
+            <button class="btn btn-outline btn-sm" id="pdfImgChangePdfBtn" type="button">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10a6 6 0 0 1 10.3-4.2L16 7.5M16 4v3.5h-3.5M16 10a6 6 0 0 1-10.3 4.2L4 12.5M4 16v-3.5h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Cambiar PDF</span>
             </button>
           </div>
         </div>
@@ -509,17 +477,19 @@
         <div class="edit-controls-bar">
           <div class="edit-controls-group">
             <button class="btn btn-ghost btn-sm" id="pdfImgSelectAllBtn" type="button" title="Seleccionar o deseleccionar todas las páginas">
-              ✓ Seleccionar todo
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Seleccionar todo</span>
             </button>
             <button class="btn btn-ghost btn-sm" id="pdfImgInvertSelectBtn" type="button" title="Invertir selección actual">
-              🔄 Invertir selección
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 7h12M13 4l3 3-3 3M16 13H4M7 10l-3 3 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Invertir selección</span>
             </button>
             <span class="pdfimg-selected-info" id="pdfImgSelectedInfo">0 seleccionadas</span>
           </div>
 
           <div class="edit-controls-group pdfimg-options-group">
             <div class="pdfimg-option">
-              <span class="edit-range-label">Formato:</span>
+              <span class="edit-range-label">Formato</span>
               <div class="img-margin-toggle" role="radiogroup" aria-label="Formato de imagen de salida">
                 <button class="btn btn-sm btn-ghost img-margin-btn active" id="pdfImgFormatPngBtn" type="button" role="radio" aria-checked="true">
                   PNG
@@ -531,7 +501,7 @@
             </div>
 
             <div class="pdfimg-option">
-              <span class="edit-range-label">Calidad:</span>
+              <span class="edit-range-label">Calidad</span>
               <div class="img-margin-toggle" role="radiogroup" aria-label="Resolución de exportación">
                 <button class="btn btn-sm btn-ghost img-margin-btn" id="pdfImgScale1Btn" type="button" role="radio" aria-checked="false" title="Resolución estándar (1.5×)">
                   1.5×
@@ -549,7 +519,7 @@
 
         <!-- Range selection bar -->
         <div class="edit-range-bar">
-          <label for="pdfImgRangeInput" class="edit-range-label">Rango de páginas:</label>
+          <label for="pdfImgRangeInput" class="edit-range-label">Rango de páginas</label>
           <div class="edit-range-input-group">
             <input
               type="text"
@@ -560,14 +530,14 @@
               autocomplete="off"
               spellcheck="false"
             />
-            <button class="btn btn-primary btn-sm" id="pdfImgApplyRangeBtn" type="button">Seleccionar</button>
+            <button class="btn btn-outline btn-sm" id="pdfImgApplyRangeBtn" type="button">Seleccionar</button>
           </div>
           <span class="edit-range-hint" id="pdfImgRangeHint">Ej. 1-3, 5</span>
         </div>
 
         <!-- Grid of pages -->
         <div class="edit-page-grid-wrapper">
-          <p class="filelist-hint">💡 Haz clic en las páginas para incluirlas o usa ⬇ en cada tarjeta para descargar una sola</p>
+          <p class="filelist-hint">Haz clic en las páginas para incluirlas o descarga una página individual desde su tarjeta.</p>
           <div class="edit-page-grid" id="pdfImgGrid" role="list"></div>
         </div>
 
@@ -578,7 +548,7 @@
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M7 10l5 5 5-5M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span id="pdfImgConvertBtnLabel">Descargar Imágenes</span>
+            <span id="pdfImgConvertBtnLabel">Descargar imágenes</span>
           </button>
         </div>
       </section>
@@ -593,18 +563,105 @@
 
       <!-- PDF TO IMG ERROR -->
       <div class="error-card" id="pdfImgErrorCard" hidden role="alert" aria-live="assertive">
-        <span class="error-icon" aria-hidden="true">⚠️</span>
+        <svg class="error-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3L2 20h20L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M12 9v5M12 17.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
         <p class="error-msg" id="pdfImgErrorMsg">Ha ocurrido un error.</p>
-        <button class="btn btn-ghost" id="pdfImgErrorRetryBtn" type="button">Cerrar</button>
+        <button class="btn btn-ghost btn-sm" id="pdfImgErrorRetryBtn" type="button">Cerrar</button>
       </div>
 
     </div><!-- /panelPdfToImg -->
+
+    <!-- ══════════ PANEL: MD → PDF ══════════ -->
+    <div id="panelMd" role="tabpanel" aria-labelledby="tabMd" hidden>
+
+      <!-- MD DROP ZONE -->
+      <section class="dropzone-wrapper" id="mdDropzoneSection" aria-label="Zona de carga de archivo Markdown">
+        <div class="dropzone" id="mdDropzone" tabindex="0" role="button" aria-describedby="mdDropzoneHint">
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 28V10M20 10l-7 7M20 10l7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 31h22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="dropzone-copy">
+            <p class="dropzone-title">Arrastra tu archivo <code class="code-tag">.md</code> aquí</p>
+            <p class="dropzone-sub" id="mdDropzoneHint">o haz clic para seleccionarlo; también puedes escribir directamente abajo</p>
+          </div>
+          <button class="btn btn-outline" id="mdBrowseBtn" type="button">Seleccionar .md</button>
+          <input type="file" id="mdFileInput" accept=".md,.markdown,text/markdown,text/plain" aria-label="Seleccionar archivo Markdown" hidden />
+        </div>
+      </section>
+
+      <!-- MD EDITOR + PREVIEW -->
+      <section class="md-editor-section" id="mdEditorSection" aria-label="Editor y vista previa Markdown">
+        <div class="md-toolbar">
+          <span class="md-toolbar-title">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class="md-icon"><path d="M3 4h14M3 8h9M3 12h11M3 16h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Editor Markdown</span>
+          </span>
+          <div class="md-toolbar-actions">
+            <span class="md-filename" id="mdFilename">sin título</span>
+            <button class="btn btn-ghost btn-sm" id="mdClearBtn" type="button">Limpiar</button>
+          </div>
+        </div>
+
+        <div class="md-workspace">
+          <!-- Editor -->
+          <div class="md-pane md-pane-editor">
+            <div class="md-pane-label">Markdown</div>
+            <textarea
+              id="mdEditor"
+              class="md-textarea"
+              spellcheck="false"
+              aria-label="Editor de Markdown"
+              placeholder="# Título&#10;&#10;Escribe tu contenido en **Markdown**…"
+            ></textarea>
+          </div>
+          <!-- Preview -->
+          <div class="md-pane md-pane-preview">
+            <div class="md-pane-label">Vista previa</div>
+            <div id="mdPreview" class="md-preview" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="merge-bar">
+          <button class="btn btn-primary btn-large" id="mdConvertBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M14 2v6h6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M12 18v-6M9 15l3 3 3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Convertir a PDF</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- MD ERROR -->
+      <div class="error-card" id="mdErrorCard" hidden role="alert" aria-live="assertive">
+        <svg class="error-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3L2 20h20L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M12 9v5M12 17.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <p class="error-msg" id="mdErrorMsg">Ha ocurrido un error.</p>
+        <button class="btn btn-ghost btn-sm" id="mdErrorRetryBtn" type="button">Cerrar</button>
+      </div>
+
+    </div><!-- /panelMd -->
 
   </main>
 
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
-    <p>🔒 Todos los archivos se procesan <strong>localmente en tu navegador</strong>. Nunca se suben a ningún servidor.</p>
+    <div class="container footer-inner">
+      <svg class="footer-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <rect x="4" y="9" width="12" height="8" rx="2" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M7 9V6.5a3 3 0 0 1 6 0V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <p>Todos los archivos se procesan <strong>localmente en tu navegador</strong> y nunca se suben a ningún servidor.</p>
+    </div>
   </footer>
 
   <script src="app.js"></script>
